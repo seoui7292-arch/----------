@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>어둠 속 유령 퀴즈</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <!-- 처음에 보이는 시작 화면입니다. -->
+    <section id="start-screen" class="screen active">
+      <p class="eyebrow">DARKNESS QUIZ</p>
+      <h1>어둠 속<br><span>유령 퀴즈</span></h1>
+      <p>정답을 맞혀 유령을 물리치세요!<br>유령이 닿으면 HP가 줄어들어요.</p>
+      <button id="show-difficulty" class="main-button">게임 시작</button>
+      <div class="record-card">
+        <strong>내 기록</strong><span>최고 점수 <b id="best-score-start">0</b></span><span>최고 단계 <b id="best-stage-start">1</b></span><span>지난 점수 <b id="last-score-start">0</b></span>
+      </div>
+    </section>
+
+    <!-- 난이도 선택 화면입니다. -->
+    <section id="difficulty-screen" class="screen">
+      <p class="eyebrow">CHOOSE YOUR FEAR</p><h2>난이도를 골라 주세요</h2>
+      <div class="difficulty-list">
+        <button class="difficulty" data-mode="easy"><b>초보</b><small>20초 · 쉬운 단어와 덧셈</small></button>
+        <button class="difficulty" data-mode="normal"><b>보통</b><small>15초 · 영어와 계산 문제</small></button>
+        <button class="difficulty" data-mode="hard"><b>악몽</b><small>11초 · 더 빠르고 어려운 문제</small></button>
+      </div>
+      <button id="back-button" class="text-button">← 처음으로</button>
+    </section>
+
+    <!-- 게임 진행 화면입니다. -->
+    <section id="play-screen" class="screen">
+      <header class="hud">
+        <div><span>점수</span><b id="score">0점</b></div><div><span>단계</span><b id="stage">1</b></div>
+        <div><span>연속 정답</span><b id="streak">0</b></div><div><span>HP</span><b id="hp">♥♥♥♥♥</b></div>
+        <div class="timer-box"><span>제한 시간</span><b id="timer">15</b><i><em id="timer-fill"></em></i></div>
+      </header>
+      <button id="flashlight-button" class="flashlight-button" disabled>🔦 손전등 없음</button>
+      <section class="quiz-card">
+        <p id="question-type">QUIZ</p><h2 id="question">준비하세요!</h2>
+        <form id="answer-form"><input id="answer-input" autocomplete="off" placeholder="정답을 입력하고 Enter" aria-label="정답 입력" /><button>정답!</button></form>
+        <p id="message" aria-live="polite">유령이 다가오기 전에 문제를 푸세요.</p>
+      </section>
+      <!-- 유령과 플레이어 사이에는 4칸의 거리가 있습니다. -->
+      <section id="battlefield" class="battlefield" aria-label="유령과 플레이어의 거리">
+        <div class="mist mist-a"></div><div class="mist mist-b"></div>
+        <div class="track"><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="ghost" class="ghost normal"><div class="ghost-face"><i></i><i></i><b></b></div><strong id="ghost-name">일반 유령</strong><small id="boss-hits"></small></div>
+        <div id="player" class="player"><div class="flashlight-beam"></div><div class="player-head"></div><div class="player-body"></div></div>
+        <div id="vanish-effect" class="vanish-effect"></div>
+        <div class="distance-label"><span>유령</span><b id="distance">4칸 남음</b><span>플레이어</span></div>
+      </section>
+    </section>
+
+    <!-- HP가 모두 없어졌을 때 보이는 화면입니다. -->
+    <section id="gameover-screen" class="screen"><p class="gameover-ghost">👻</p><p class="eyebrow">CAUGHT IN THE DARK</p><h2>유령에게 붙잡혔어요!</h2><p id="final-result"></p><div class="record-card"><strong>내 기록</strong><span>이번 점수 <b id="last-score-end">0</b></span><span>최고 점수 <b id="best-score-end">0</b></span><span>최고 단계 <b id="best-stage-end">1</b></span></div><button id="restart-button" class="main-button">다시 도전</button><button id="home-button" class="text-button">처음 화면</button></section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
