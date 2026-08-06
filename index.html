@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
@@ -7,55 +7,44 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="game-shell">
-    <!-- 처음에 보이는 시작 화면입니다. -->
-    <section id="start-screen" class="screen active">
-      <p class="eyebrow">DARKNESS QUIZ</p>
+  <main id="app" class="theme-night">
+    <!-- 메인 화면: 이름을 입력하고 게임, 상점, 통계, 설정으로 이동합니다. -->
+    <section id="home" class="page active">
+      <p class="eyebrow">DARKNESS QUIZ · 30 STAGES</p>
       <h1>어둠 속<br><span>유령 퀴즈</span></h1>
-      <p>정답을 맞혀 유령을 물리치세요!<br>유령이 닿으면 HP가 줄어들어요.</p>
-      <button id="show-difficulty" class="main-button">게임 시작</button>
-      <div class="record-card">
-        <strong>내 기록</strong><span>최고 점수 <b id="best-score-start">0</b></span><span>최고 단계 <b id="best-stage-start">1</b></span><span>지난 점수 <b id="last-score-start">0</b></span>
-      </div>
+      <p class="intro">중학교 수학과 영어 문제를 풀고<br>30단계의 밤을 탈출하세요.</p>
+      <input id="player-name" class="name-input" maxlength="12" placeholder="내 이름 입력" aria-label="플레이어 이름" />
+      <div class="menu-grid"><button id="start-btn" class="primary">게임 시작</button><button data-go="shop" class="secondary">🪙 상점</button><button data-go="stats" class="secondary">📊 통계</button><button data-go="settings" class="secondary">⚙ 설정</button></div>
+      <div class="record-strip">코인 <b id="home-coins">0</b> · 최고 점수 <b id="best-score">0</b> · 최고 단계 <b id="best-stage">1</b></div>
     </section>
 
-    <!-- 난이도 선택 화면입니다. -->
-    <section id="difficulty-screen" class="screen">
-      <p class="eyebrow">CHOOSE YOUR FEAR</p><h2>난이도를 골라 주세요</h2>
-      <div class="difficulty-list">
-        <button class="difficulty" data-mode="easy"><b>초보</b><small>20초 · 쉬운 단어와 덧셈</small></button>
-        <button class="difficulty" data-mode="normal"><b>보통</b><small>15초 · 영어와 계산 문제</small></button>
-        <button class="difficulty" data-mode="hard"><b>악몽</b><small>11초 · 더 빠르고 어려운 문제</small></button>
-      </div>
-      <button id="back-button" class="text-button">← 처음으로</button>
+    <!-- 시작 전에 난이도와 첫 문제 분야를 고릅니다. -->
+    <section id="prepare" class="page">
+      <p class="eyebrow">PREPARE FOR THE NIGHT</p><h2>게임 준비</h2>
+      <h3>난이도</h3><div class="choice-row" id="mode-choices"><button data-mode="easy">초보<small>20초</small></button><button data-mode="normal" class="selected">보통<small>15초</small></button><button data-mode="hard">악몽<small>11초</small></button></div>
+      <h3>첫 문제 분야</h3><div class="choice-row" id="field-choices"><button data-field="mixed" class="selected">혼합</button><button data-field="math">수학</button><button data-field="english">영어</button></div>
+      <button id="begin-btn" class="primary">유령의 밤 시작</button><button data-go="home" class="text-button">← 돌아가기</button>
     </section>
 
-    <!-- 게임 진행 화면입니다. -->
-    <section id="play-screen" class="screen">
-      <header class="hud">
-        <div><span>점수</span><b id="score">0점</b></div><div><span>단계</span><b id="stage">1</b></div>
-        <div><span>연속 정답</span><b id="streak">0</b></div><div><span>HP</span><b id="hp">♥♥♥♥♥</b></div>
-        <div class="timer-box"><span>제한 시간</span><b id="timer">15</b><i><em id="timer-fill"></em></i></div>
-      </header>
-      <button id="flashlight-button" class="flashlight-button" disabled>🔦 손전등 없음</button>
-      <section class="quiz-card">
-        <p id="question-type">QUIZ</p><h2 id="question">준비하세요!</h2>
-        <form id="answer-form"><input id="answer-input" autocomplete="off" placeholder="정답을 입력하고 Enter" aria-label="정답 입력" /><button>정답!</button></form>
-        <p id="message" aria-live="polite">유령이 다가오기 전에 문제를 푸세요.</p>
-      </section>
-      <!-- 유령과 플레이어 사이에는 4칸의 거리가 있습니다. -->
-      <section id="battlefield" class="battlefield" aria-label="유령과 플레이어의 거리">
-        <div class="mist mist-a"></div><div class="mist mist-b"></div>
-        <div class="track"><i></i><i></i><i></i><i></i><i></i></div>
-        <div id="ghost" class="ghost normal"><div class="ghost-face"><i></i><i></i><b></b></div><strong id="ghost-name">일반 유령</strong><small id="boss-hits"></small></div>
-        <div id="player" class="player"><div class="flashlight-beam"></div><div class="player-head"></div><div class="player-body"></div></div>
-        <div id="vanish-effect" class="vanish-effect"></div>
-        <div class="distance-label"><span>유령</span><b id="distance">4칸 남음</b><span>플레이어</span></div>
-      </section>
+    <!-- 실제 게임 화면입니다. -->
+    <section id="play" class="page game-page">
+      <header class="hud"><div><span>점수</span><b id="score">0</b></div><div><span>단계</span><b id="stage">1 / 30</b></div><div><span>콤보</span><b id="combo">0 ×1</b></div><div><span>HP</span><b id="hp">♥♥♥♥♥</b></div><div class="timer"><span>시간</span><b id="time">15</b><i><em id="time-bar"></em></i></div></header>
+      <div class="utility"><button id="hourglass">⌛ 0</button><button id="hint">💡 0</button><button id="potion">🧪 0</button><button id="flashlight" disabled>🔦 없음</button></div>
+      <section class="quiz"><p id="quiz-tag">MIXED QUIZ</p><h2 id="question">준비하세요!</h2><div id="picture" class="picture hidden"></div><div id="choices" class="choices hidden"></div><form id="answer-form"><input id="answer" autocomplete="off" placeholder="정답을 입력하고 Enter" /><button>정답</button></form><p id="hint-text"></p><p id="message" aria-live="polite">유령이 다가오기 전에 문제를 푸세요.</p><div class="field-picker"><span>다음 문제 분야</span><button data-field="mixed">혼합</button><button data-field="math">수학</button><button data-field="english">영어</button></div></section>
+      <section class="battle"><div class="track"><i></i><i></i><i></i><i></i><i></i></div><div id="ghost" class="ghost normal"><div class="face"><i></i><i></i><b></b></div><strong id="ghost-title">일반 유령</strong><small id="boss-progress"></small></div><div class="hero"><div></div><i></i></div><div id="vanish" class="vanish"></div><p id="distance">4칸 남음</p></section>
     </section>
 
-    <!-- HP가 모두 없어졌을 때 보이는 화면입니다. -->
-    <section id="gameover-screen" class="screen"><p class="gameover-ghost">👻</p><p class="eyebrow">CAUGHT IN THE DARK</p><h2>유령에게 붙잡혔어요!</h2><p id="final-result"></p><div class="record-card"><strong>내 기록</strong><span>이번 점수 <b id="last-score-end">0</b></span><span>최고 점수 <b id="best-score-end">0</b></span><span>최고 단계 <b id="best-stage-end">1</b></span></div><button id="restart-button" class="main-button">다시 도전</button><button id="home-button" class="text-button">처음 화면</button></section>
+    <!-- 상점: 외형·테마·도움 아이템을 코인으로 구입합니다. -->
+    <section id="shop" class="page"><p class="eyebrow">NIGHT MARKET</p><h2>유령 상점</h2><p class="coins">보유 코인 <b id="shop-coins">0</b> 🪙</p><div id="shop-list" class="shop-list"></div><button data-go="home" class="text-button">← 메인으로</button></section>
+
+    <!-- 통계: 플레이 횟수와 정답/오답 문제 목록을 보여줍니다. -->
+    <section id="stats" class="page"><p class="eyebrow">MY RECORDS</p><h2>통계</h2><div class="stat-grid"><div>총 플레이<b id="plays">0회</b></div><div>전체 정답률<b id="accuracy">0%</b></div><div>맞힌 문제<b id="correct-count">0</b></div><div>틀린 문제<b id="wrong-count">0</b></div></div><div class="history"><h3>최근 맞힌 문제</h3><ul id="correct-list"></ul><h3>최근 틀린 문제</h3><ul id="wrong-list"></ul></div><button data-go="home" class="text-button">← 메인으로</button></section>
+
+    <!-- 설정: 배경음악과 효과음의 음량을 조절합니다. -->
+    <section id="settings" class="page"><p class="eyebrow">SOUND SETTINGS</p><h2>소리 설정</h2><label>배경음악 <input id="bgm-volume" type="range" min="0" max="100" value="25" /></label><label>효과음 <input id="sfx-volume" type="range" min="0" max="100" value="55" /></label><p class="small">처음 게임 시작 후부터 소리가 재생됩니다.</p><button data-go="home" class="text-button">← 메인으로</button></section>
+
+    <!-- 게임 종료 / 30단계 완주 화면입니다. -->
+    <section id="result" class="page"><p id="result-icon" class="result-icon">👻</p><p class="eyebrow" id="result-tag">GAME OVER</p><h2 id="result-title">유령에게 붙잡혔어요!</h2><p id="result-text"></p><input id="record-name" class="name-input" maxlength="12" placeholder="기록할 이름" /><button id="save-record" class="primary">이름과 점수 기록</button><button id="retry" class="secondary">다시 도전</button><button data-go="home" class="text-button">메인으로</button></section>
   </main>
   <script src="script.js"></script>
 </body>
